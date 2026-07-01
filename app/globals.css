@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: #0b0908;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: #fff7e8;
+  background:
+    radial-gradient(circle at 16% 0%, rgba(255, 89, 31, 0.24), transparent 24rem),
+    radial-gradient(circle at 86% 10%, rgba(226, 181, 123, 0.18), transparent 22rem),
+    radial-gradient(circle at 48% 54%, rgba(96, 72, 48, 0.26), transparent 34rem),
+    linear-gradient(145deg, #0b0908 0%, #17110f 48%, #261911 100%);
+  overflow-x: hidden;
+  text-rendering: geometricPrecision;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(255, 90, 31, 0.34);
+}
+
+.glass {
+  position: relative;
+  border: 1px solid rgba(255, 247, 232, 0.14);
+  background:
+    linear-gradient(145deg, rgba(255, 247, 232, 0.145), rgba(255, 247, 232, 0.045)),
+    linear-gradient(180deg, rgba(255, 90, 31, 0.075), rgba(0, 0, 0, 0));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 247, 232, 0.12),
+    0 22px 70px rgba(0, 0, 0, 0.42),
+    0 0 48px rgba(255, 84, 31, 0.06);
+  backdrop-filter: blur(24px) saturate(1.12);
+}
+
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(110deg, transparent 0%, rgba(255, 247, 232, 0.09) 38%, transparent 52%),
+    radial-gradient(circle at 20% 0%, rgba(255, 247, 232, 0.12), transparent 32%);
+  opacity: 0.7;
+}
+
+.villa-grain {
+  background-image:
+    linear-gradient(rgba(255, 247, 232, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 247, 232, 0.02) 1px, transparent 1px);
+  background-size: 38px 38px;
+  mask-image: linear-gradient(to bottom, black, transparent 84%);
+}
+
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer::after {
+  content: "";
+  position: absolute;
+  inset: -60% -80%;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 247, 232, 0.16) 50%, transparent 65%);
+  transform: translateX(-46%) rotate(8deg);
+  animation: shimmer-pass 5.5s ease-in-out infinite;
+}
+
+.field {
+  border: 1px solid rgba(255, 247, 232, 0.12);
+  background: rgba(8, 6, 5, 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 247, 232, 0.06);
+}
+
+.field:focus {
+  border-color: rgba(255, 90, 31, 0.42);
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(255, 90, 31, 0.1);
+}
+
+input[type="range"] {
+  accent-color: #ff5a1f;
+}
+
+@keyframes shimmer-pass {
+  0%,
+  68% {
+    transform: translateX(-46%) rotate(8deg);
+    opacity: 0;
+  }
+  76% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateX(46%) rotate(8deg);
+    opacity: 0;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

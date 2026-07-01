@@ -20,7 +20,7 @@ const config: Config = {
         glass: "0 26px 80px rgba(0, 0, 0, 0.42)"
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "ui-sans-serif", "system-ui"]
+        sans: ["Inter", "ui-sans-serif", "system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"]
       }
     }
   },
